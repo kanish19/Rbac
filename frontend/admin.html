@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Admin Dashboard</h2>
+  <button onclick="getData()">Get Admin Data</button>
+  <p id="output"></p>
+
+  <script>
+    async function getData() {
+      const token = localStorage.getItem("token");
+
+      const res = await fetch("http://localhost:5000/admin", {
+        headers: { "Authorization": token }
+      });
+
+      const data = await res.text();
+      document.getElementById("output").innerText = data;
+    }
+  </script>
+</body>
+</html>
